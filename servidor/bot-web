@@ -1,0 +1,5 @@
+#!/bin/sh
+# Las órdenes de web.py, con el usuario del bot: sudo bot-web alta | correo | desbloquear
+[ "$(id -u)" = 0 ] || exec sudo "$0" "$@"
+runuser -u bot -- env HOME=/opt/criptovigia /usr/bin/python3 /opt/criptovigia/web.py "$@"
+systemctl restart bot-web

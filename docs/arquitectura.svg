@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d4663"/></marker></defs>
+<rect width="1200" height="660" fill="#ffffff"/>
+<g fill="none" stroke="#c9cfdf" stroke-width="1.5"><rect x="330" y="36" width="846" height="588" rx="14"/></g>
+<text x="352" y="68" font-weight="600" fill="#1c2233">AWS, región de Estocolmo</text>
+<rect x="610" y="196" width="300" height="214" rx="12" fill="#f4f6fb" stroke="#c9cfdf" stroke-width="1.5"/>
+<text x="630" y="224" fill="#4a5270" font-size="13.5">VPC, sin ninguna entrada abierta</text>
+<g stroke="#3d4663" stroke-width="1.5" fill="#ffffff">
+<rect x="24" y="96" width="250" height="106" rx="10"/><rect x="24" y="300" width="250" height="84" rx="10"/><rect x="24" y="500" width="250" height="84" rx="10"/>
+<rect x="352" y="96" width="206" height="106" rx="10"/><rect x="352" y="300" width="206" height="84" rx="10"/><rect x="352" y="500" width="206" height="84" rx="10"/>
+<rect x="970" y="96" width="184" height="106" rx="10"/><rect x="970" y="262" width="184" height="84" rx="10"/><rect x="970" y="406" width="184" height="66" rx="10"/><rect x="630" y="500" width="260" height="84" rx="10"/></g>
+<rect x="630" y="242" width="260" height="146" rx="10" fill="#e9edff" stroke="#4b5bd6" stroke-width="2"/>
+<g fill="#1c2233" font-weight="600">
+<text x="40" y="124">GitHub Actions</text><text x="40" y="328">Terraform</text><text x="40" y="528">Mi ordenador</text>
+<text x="368" y="124">IAM con OIDC</text><text x="368" y="328">Systems Manager</text><text x="368" y="528">Session Manager</text>
+<text x="646" y="270">EC2 t4g.micro, Ubuntu 24.04</text><text x="986" y="124">S3</text><text x="986" y="290">CloudWatch</text><text x="986" y="434">SNS</text><text x="646" y="528">EventBridge Scheduler</text></g>
+<g fill="#4a5270" font-size="13.5">
+<text x="40" y="148">Pruebas, validación y seguridad.</text><text x="40" y="168">Despliega cuando lo apruebo</text>
+<text x="40" y="352">Toda la infraestructura,</text><text x="40" y="371">con el estado en S3</text>
+<text x="40" y="552">Terminal y panel web,</text><text x="40" y="571">sin SSH ni puertos</text>
+<text x="368" y="148">Credenciales de una</text><text x="368" y="168">hora, solo para este</text><text x="368" y="188">repositorio y entorno</text>
+<text x="368" y="352">Una sola orden posible:</text><text x="368" y="371">desplegar un commit</text>
+<text x="368" y="552">Túnel hasta el panel,</text><text x="368" y="571">con permisos de IAM</text>
+<text x="646" y="296">Pasa las pruebas, cambia el código</text><text x="646" y="316">y comprueba que funciona.</text><text x="646" y="336">Si no, vuelve a la versión anterior.</text><text x="646" y="364">Servicios de systemd aislados</text>
+<text x="986" y="148">Versiones del código</text><text x="986" y="168">y copia de los datos</text><text x="986" y="188">cada hora</text>
+<text x="986" y="314">Registros, métricas</text><text x="986" y="333">y alarmas</text><text x="986" y="458">Aviso por correo</text>
+<text x="646" y="552">Apaga la máquina a las 23:30</text><text x="646" y="571">para no gastar por descuido</text></g>
+<g fill="none" stroke="#3d4663" stroke-width="1.6" marker-end="url(#f)">
+<path d="M274 149H350"/><path d="M455 202V298"/><path d="M558 342H628"/><path d="M558 126H968"/><path d="M890 270H930V168H968"/><path d="M890 304H968"/><path d="M1062 346V404"/><path d="M274 542H350"/><path d="M558 528H590V372H628"/><path d="M760 500V390"/><path d="M274 342H328"/></g>
+<text x="690" y="117" fill="#4a5270" font-size="13">sube la versión</text>
+</svg>

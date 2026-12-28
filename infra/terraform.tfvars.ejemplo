@@ -1,0 +1,6 @@
+# Copia este archivo como terraform.tfvars y rellénalo. No se sube a git.
+correo_avisos   = "tu@correo.com"
+github_dueno    = "tu-usuario"
+github_repo     = "criptovigia-aws"
+github_dueno_id = 0 # gh api repos/{owner}/{repo} --jq .owner.id
+github_repo_id  = 0 # gh api repos/{owner}/{repo} --jq .id

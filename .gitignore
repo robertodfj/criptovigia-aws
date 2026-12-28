@@ -1,0 +1,22 @@
+# Claves y datos del bot
+.env
+*.db
+*.db-wal
+*.db-shm
+*.lock
+!.terraform.lock.hcl
+*.log
+*.freno
+*.parar
+*.arrancar
+acceso/
+logs/
+ia/
+__pycache__/
+# Terraform: el estado y las variables llevan datos de la cuenta
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+backend.hcl

@@ -1,0 +1,9 @@
+[Unit]
+Description=Arranca el bot cuando lo pide la web
+
+[Path]
+PathExists=/opt/criptovigia/bot_papel.arrancar
+Unit=criptovigia.service
+
+[Install]
+WantedBy=multi-user.target

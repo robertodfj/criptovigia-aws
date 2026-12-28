@@ -1,0 +1,24 @@
+[Unit]
+Description=Manda las métricas a CloudWatch
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/criptovigia.env
+ExecStart=/usr/bin/python3 /opt/criptovigia/vigia.py metricas
+User=bot
+Group=bot
+WorkingDirectory=/opt/criptovigia
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+ReadWritePaths=/opt/criptovigia

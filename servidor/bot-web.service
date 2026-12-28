@@ -1,0 +1,36 @@
+[Unit]
+Description=Panel web del bot, solo en 127.0.0.1
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+# Hasta que no se crea el usuario con «sudo bot-web alta», no se enciende
+ConditionPathExists=/opt/criptovigia/acceso/web.json
+
+[Service]
+Environment=BOT_SERVICIO=1
+ExecStart=/usr/bin/python3 /opt/criptovigia/web.py correr
+KillSignal=SIGINT
+Restart=on-failure
+RestartSec=20
+# La web no necesita las credenciales de la máquina
+IPAddressDeny=169.254.169.254
+User=bot
+Group=bot
+WorkingDirectory=/opt/criptovigia
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictSUIDSGID=yes
+LockPersonality=yes
+CapabilityBoundingSet=
+ReadWritePaths=/opt/criptovigia
+
+[Install]
+WantedBy=multi-user.target

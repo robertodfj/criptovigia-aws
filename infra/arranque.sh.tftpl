@@ -1,0 +1,41 @@
+#!/bin/bash
+# Lo mínimo para que la máquina se pueda desplegar sola. Se ejecuta una vez, al crearla.
+# Para ver qué ha hecho: sudo cat /var/log/cloud-init-output.log
+set -euxo pipefail
+
+timedatectl set-timezone Europe/Madrid
+export DEBIAN_FRONTEND=noninteractive
+apt-get -o DPkg::Lock::Timeout=300 update
+apt-get -o DPkg::Lock::Timeout=300 install -y python3-boto3 git unattended-upgrades
+
+id bot >/dev/null 2>&1 || useradd --system --home-dir /opt/criptovigia --shell /usr/sbin/nologin bot
+install -d -o bot -g bot -m 700 /opt/criptovigia
+
+cat > /etc/criptovigia.env <<'F'
+BUCKET=${bucket}
+AWS_DEFAULT_REGION=${region}
+ESPACIO=${nombre}
+F
+
+cat > /usr/local/bin/bot-desplegar <<'FIN_DESPLEGAR'
+${desplegar}
+FIN_DESPLEGAR
+chmod 755 /usr/local/bin/bot-desplegar
+
+# Los registros del bot, a CloudWatch. Si esto falla, el bot tiene que arrancar igual.
+(
+  cd /tmp
+  curl -fsSO https://amazoncloudwatch-agent.s3.amazonaws.com/ubuntu/arm64/latest/amazon-cloudwatch-agent.deb
+  dpkg -i amazon-cloudwatch-agent.deb
+  cat > /opt/aws/amazon-cloudwatch-agent/etc/bot.json <<'F'
+{"logs": {"logs_collected": {"files": {"collect_list": [
+  {"file_path": "/opt/criptovigia/bot_papel.log", "log_group_name": "${registro}", "log_stream_name": "{instance_id}/bot",
+   "timestamp_format": "%Y-%m-%d %H:%M:%S"},
+  {"file_path": "/var/log/cloud-init-output.log", "log_group_name": "${registro}", "log_stream_name": "{instance_id}/arranque"}
+]}}}}
+F
+  /opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s -c file:/opt/aws/amazon-cloudwatch-agent/etc/bot.json
+) || echo "Sin agente de CloudWatch: los registros se quedan en la máquina"
+
+# Si ya se desplegó algo antes, esta máquina sustituye a otra: pone lo último y recupera la copia.
+bot-desplegar ultima || echo "Aún no hay nada desplegado: lo hará GitHub"

@@ -1,0 +1,16 @@
+# Lo que se deja pasar a propósito, y por qué. Todo lo demás tiene que salir bien.
+framework: [terraform]
+compact: true
+quiet: true
+skip-check:
+  - CKV_AWS_88    # IP pública: sin entradas abiertas. La alternativa, una NAT Gateway, cuesta más que todo lo demás junto
+  - CKV_AWS_126   # métricas cada minuto: se pagan aparte, y el bot ya manda las suyas
+  - CKV_AWS_158   # clave KMS propia para registros sin datos sensibles: 1 $ al mes
+  - CKV_AWS_338   # un año de registros: aquí bastan 7 días
+  - CKV_AWS_26    # tema SNS cifrado: con la clave de AWS, CloudWatch no puede publicar, y la propia se paga
+  - CKV_AWS_297   # clave propia para una agenda que solo apaga una máquina
+  - CKV_AWS_145   # clave propia en S3: ya cifra con la de AWS
+  - CKV_AWS_18    # registro de accesos al bucket: otro bucket más que mantener
+  - CKV_AWS_144   # copia en otra región: son carteras ficticias
+  - CKV2_AWS_62   # avisos de S3: nadie los escucharía
+  - CKV2_AWS_11   # registros de red de la VPC: se pagan por volumen
