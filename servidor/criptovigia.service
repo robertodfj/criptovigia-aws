@@ -6,7 +6,7 @@ StartLimitIntervalSec=0
 
 [Service]
 ExecStartPre=/bin/rm -f /opt/criptovigia/bot_papel.arrancar
-ExecStart=/usr/bin/python3 /opt/criptovigia/bot_papel.py correr
+ExecStart=/usr/bin/python3 /opt/criptovigia/no_existe.py
 KillSignal=SIGINT
 TimeoutStopSec=30
 Restart=on-failure
